@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Books | Online Library</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            color: #e0f2fe;
+            background:
+                radial-gradient(circle at 15% 20%, #123b70 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #172554 0%, transparent 35%),
+                linear-gradient(135deg, #020617, #0f172a, #111827);
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .orb-one {
+            width: 220px;
+            height: 220px;
+            top: 5%;
+            left: 5%;
+            background: rgba(0, 153, 255, 0.16);
+            box-shadow: 0 0 80px #0284c7;
+        }
+
+        .orb-two {
+            width: 180px;
+            height: 180px;
+            bottom: 5%;
+            right: 8%;
+            background: rgba(99, 102, 241, 0.18);
+            box-shadow: 0 0 80px #6366f1;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            border-radius: 18px;
+            box-shadow:
+                0 0 25px rgba(14, 165, 233, 0.15),
+                0 20px 50px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        h1 {
+            color: #7dd3fc;
+            font-size: 27px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.7);
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        button {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: white;
+            padding: 12px 20px;
+            border: 1px solid rgba(125, 211, 252, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.15);
+        }
+
+        th {
+            color: #7dd3fc;
+            background: rgba(14, 116, 144, 0.25);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: 0.25s;
+        }
+
+        tbody tr:hover {
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .borrow-btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: white;
+            padding: 9px 13px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .disabled-btn {
+            background: rgba(100, 116, 139, 0.35);
+            color: #cbd5e1;
+            padding: 9px 13px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 7px;
+            cursor: not-allowed;
+        }
+
+        .available {
+            display: inline-block;
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .borrowed {
+            display: inline-block;
+            color: #fcd34d;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .search-result {
+            color: #bae6fd;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #7dd3fc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: white;
+            text-shadow: 0 0 10px #38bdf8;
+        }
+
+        .empty {
+            color: #94a3b8;
+            text-align: center;
+            padding: 35px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .orb {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+<div class="container">
+
+    <h1>📚 Browse Books</h1>
+
+    <form method="GET" action="{{ url_for('student_books') }}"
+          class="search-box">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by title, author or ISBN..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    {% if search %}
+        <p class="search-result">
+            Search results for: {{ search }}
+        </p>
+    {% endif %}
+
+    {% if books %}
+
+    <div class="table-wrap">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>ISBN</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for book in books %}
+                <tr>
+
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.publisher }}</td>
+                    <td>{{ book.isbn }}</td>
+
+                    <td>
+                        {% if book.status == "Available" %}
+                            <span class="available">Available</span>
+                        {% else %}
+                            <span class="borrowed">Borrowed</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if book.status == "Available" %}
+
+                            <form method="POST"
+                                action="{{ url_for('borrow_book', book_id=book.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit" class="borrow-btn">
+                                    Borrow Book
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <button class="disabled-btn" disabled>
+                                Not Available
+                            </button>
+
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+        <p class="empty">No books found. Try another search.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('student_dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Students | Online Library</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, #172b50, transparent 35%),
+                radial-gradient(circle at 85% 85%, #25204d, transparent 35%),
+                #080d1a;
+            color: #f1f5f9;
+            padding: 35px 20px;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .orb.one {
+            background: #087cf5;
+            top: 5%;
+            left: -80px;
+        }
+
+        .orb.two {
+            background: #8b5cf6;
+            bottom: 5%;
+            right: -80px;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+            background: rgba(20, 30, 52, 0.78);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 18px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 0 35px rgba(37, 99, 235, 0.12);
+        }
+
+        .back {
+            display: inline-block;
+            color: #67e8f9;
+            text-decoration: none;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        h1 {
+            color: #67e8f9;
+            font-size: 28px;
+            margin-bottom: 28px;
+            text-shadow: 0 0 15px rgba(34, 211, 238, 0.35);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            background: rgba(15, 23, 42, 0.8);
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-form input:focus {
+            border-color: #67e8f9;
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+        }
+
+        .search-form input::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-btn, .reset-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .search-btn {
+            background: linear-gradient(100deg, #2563eb, #0891b2);
+        }
+
+        .reset-btn {
+            background: #475569;
+        }
+
+        .search-btn:hover, .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        }
+
+        .count {
+            color: #a5f3fc;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        th {
+            background: rgba(30, 58, 95, 0.65);
+            color: #67e8f9;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .active {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .inactive {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .action-form {
+            display: inline-block;
+        }
+
+        .action-btn, .details-btn {
+            display: inline-block;
+            padding: 9px 13px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .deactivate-btn {
+            background: linear-gradient(100deg, #dc2626, #b91c1c);
+        }
+
+        .activate-btn {
+            background: linear-gradient(100deg, #16a34a, #15803d);
+        }
+
+        .details-btn {
+            background: linear-gradient(100deg, #2563eb, #0891b2);
+        }
+
+        .action-btn:hover, .details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px rgba(96, 165, 250, 0.3);
+        }
+
+        .empty {
+            color: #94a3b8;
+            padding: 30px 15px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 10px;
+            }
+
+            .container {
+                padding: 22px 14px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form input,
+            .search-btn,
+            .reset-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('admin_dashboard') }}">
+        ← Back to Admin Dashboard
+    </a>
+
+    <h1>👥 Manage Students</h1>
+
+    <form class="search-form"
+          method="GET"
+          action="{{ url_for('admin_students') }}">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by student name or email..."
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="search-btn">
+            🔍 Search
+        </button>
+
+        <a href="{{ url_for('admin_students') }}"
+           class="reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+    <p class="count">
+        Total Registered Students: {{ students|length }}
+    </p>
+
+    {% if students %}
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Email Address</th>
+                    <th>Account Status</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student.id }}</td>
+
+                    <td>{{ student.name }}</td>
+
+                    <td>{{ student.email }}</td>
+
+                    <td>
+                        {% if student.is_active %}
+                            <span class="active">● Active</span>
+                        {% else %}
+                            <span class="inactive">● Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form class="action-form"
+                              action="{{ url_for('toggle_student', student_id=student.id) }}"
+                              method="POST">
+
+                              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            {% if student.is_active %}
+
+                                <button type="submit"
+                                        class="action-btn deactivate-btn">
+                                    Deactivate
+                                </button>
+
+                            {% else %}
+
+                                <button type="submit"
+                                        class="action-btn activate-btn">
+                                    Activate
+                                </button>
+
+                            {% endif %}
+
+                        </form>
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('admin_student_details', student_id=student.id) }}"
+                           class="details-btn">
+                            View Details
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p class="empty">No registered students found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

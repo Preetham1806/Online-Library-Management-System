@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Library | Discover Books</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #08090d;
+    color: white;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 94%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 4%;
+    background: rgba(8,9,13,.97);
+    border-bottom: 1px solid #292832;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #c5c5d0;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #b69aff;
+}
+
+.login-btn {
+    padding: 10px 17px;
+    border: 1px solid #7650d9;
+    border-radius: 8px;
+    color: #c4b5fd !important;
+}
+
+.register-btn {
+    padding: 11px 18px;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#7139df,#9b5cff);
+    color: white !important;
+}
+
+/* MAIN */
+
+.main {
+    padding: 32px 0 60px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #9999a8;
+    font-size: 14px;
+}
+
+/* HOMEPAGE SEARCH BAR */
+
+.home-search {
+    display: flex;
+    gap: 10px;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+.home-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #393344;
+    border-radius: 10px;
+    outline: none;
+    background: #171820;
+    color: white;
+    font-size: 13px;
+}
+
+.home-search input:focus {
+    border-color: #9b5cff;
+}
+
+.home-search button {
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#7139df,#9b5cff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media(max-width: 500px) {
+    .home-search {
+        flex-direction: column;
+    }
+
+    .home-search button {
+        padding: 13px;
+    }
+}
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+    align-items: start;
+    gap: 17px;
+}
+
+/* BOOK COLLECTION GRID */
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 165px;
+    gap: 14px;
+    min-width: 0;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    padding: 17px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.08);
+    background-color: #171820;
+    background-size: cover;
+    background-position: center;
+    transition: .3s;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.92),
+        rgba(0,0,0,.08)
+    );
+    z-index: 0;
+}
+
+.card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #9871ed;
+    box-shadow: 0 12px 30px rgba(111,64,220,.2);
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.card p {
+    color: #dedbe7;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.card-label {
+    width: fit-content;
+    padding: 5px 9px;
+    margin-bottom: 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.17);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* FEATURED BANNER */
+
+.featured {
+    grid-column: span 2;
+    justify-content: center;
+    background-image:
+        url("https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1000");
+}
+
+.featured h2 {
+    max-width: 280px;
+    font-size: 25px;
+}
+
+.featured p {
+    max-width: 260px;
+    margin-bottom: 14px;
+}
+
+.small-btn {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 12px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    background: white;
+    color: #17131f;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.featured-art {
+    position: absolute;
+    right: 5%;
+    bottom: 12px;
+    font-size: 75px;
+    z-index: 1;
+}
+
+/* CATEGORY IMAGES */
+
+.technology {
+    background-image:
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=800");
+}
+
+.science {
+    background-image:
+        url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800");
+}
+
+.education {
+    background-image:
+        url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800");
+}
+
+.general {
+    background-image:
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800");
+}
+
+.fantasy {
+    background-image:
+        url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800");
+}
+
+.reading {
+    background-image:
+        url("https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800");
+}
+
+.large-card {
+    grid-row: span 2;
+}
+
+/* SIDEBAR - SEPARATE FROM BOOK GRID */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.side-box {
+    padding: 17px;
+    border-radius: 14px;
+    background: #171820;
+    border: 1px solid #292832;
+}
+
+.side-box h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.side-box p {
+    color: #a6a5b3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.author-list {
+    display: flex;
+    gap: 8px;
+    margin: 17px 0;
+}
+
+.author {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.author-icon {
+    width: 40px;
+    height: 40px;
+    margin: auto auto 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#8052d9,#d06b9b);
+    font-size: 18px;
+}
+
+.author small {
+    color: #c6c3d0;
+    font-size: 9px;
+}
+
+.side-link {
+    display: block;
+    margin-top: 9px;
+    padding: 11px;
+    border-radius: 8px;
+    background: #24202f;
+    color: #d8c9ff;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.side-link:hover {
+    background: #39275c;
+}
+
+.side-link span {
+    margin-right: 7px;
+}
+
+.purple-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(135deg,#7139df,#9b5cff);
+    color: white;
+    font-size: 11px;
+}
+
+/* RECENTLY ADDED BOOKS */
+
+.recent-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.recent-card {
+    padding: 20px;
+    background: #171820;
+    border: 1px solid #292832;
+    border-radius: 13px;
+    transition: .3s;
+    min-width: 0;
+}
+
+.recent-card:hover {
+    border-color: #9871ed;
+    transform: translateY(-3px);
+}
+
+.recent-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.recent-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.recent-card p {
+    color: #a6a5b3;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.recent-category {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #302344;
+    color: #c4a8ff;
+    border-radius: 15px;
+    font-size: 10px;
+}
+
+.recent-card a {
+    display: block;
+    margin-top: 17px;
+    color: #b69aff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media(max-width: 1000px) {
+    .recent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 500px) {
+    .recent-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FEATURES */
+
+.section-title {
+    margin: 40px 0 18px;
+}
+
+.section-title h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.section-title p {
+    color: #9999a8;
+    font-size: 12px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px;
+}
+
+.quick-card {
+    padding: 20px;
+    border-radius: 13px;
+    background: #171820;
+    border: 1px solid #292832;
+    transition: .3s;
+}
+
+.quick-card:hover {
+    border-color: #9871ed;
+    transform: translateY(-3px);
+}
+
+.quick-card .icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.quick-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.quick-card p {
+    color: #a6a5b3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #777786;
+    border-top: 1px solid #25252d;
+    font-size: 12px;
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+    .content-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(210px, 1fr);
+    }
+
+    .discover-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .featured {
+        grid-column: span 2;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 16px 10px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .discover-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-auto-rows: 155px;
+        gap: 10px;
+    }
+
+    .featured {
+        grid-column: span 2;
+    }
+
+    .featured h2 {
+        max-width: 210px;
+        font-size: 20px;
+    }
+
+    .featured-art {
+        right: 3%;
+        font-size: 58px;
+    }
+
+    .large-card {
+        grid-row: span 2;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .card h2 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 10px;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .quick-card {
+        padding: 15px;
+    }
+}
+
+@media(max-width: 370px) {
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">📚 Online <span>Library</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#features">Features</a>
+
+        <a href="{{ url_for('login') }}" class="login-btn">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="register-btn">
+            Register
+        </a>
+
+        <a href="{{ url_for('admin_login') }}">
+            Admin
+        </a>
+    </div>
+
+</nav>
+
+<main class="container main" id="home">
+
+    <div class="welcome">
+        <h1>Discover Your Reading World ✨</h1>
+        <p>Explore collections, find inspiration and discover your next favourite read.</p>
+
+        <form action="{{ url_for('student_books') }}" method="GET"
+            class="home-search">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search books by title, author or ISBN..."
+                required
+            >
+
+            <button type="submit">🔍 Search</button>
+
+        </form>
+    </div>
+
+    <!-- CORRECTED TWO-COLUMN LAYOUT -->
+
+    <div class="content-layout">
+
+        <!-- LEFT SIDE: BOOK COLLECTIONS -->
+
+        <section class="discover-grid" id="categories">
+
+            <a href="{{ url_for('category_books', category_name='General Knowledge') }}"
+               class="card featured">
+
+                <span class="card-label">FEATURED COLLECTION</span>
+
+                <h2>Discover a World of Knowledge</h2>
+
+                <p>Explore interesting books and find your next great read.</p>
+
+                <span class="small-btn">Explore Books →</span>
+
+                <div class="featured-art">📚</div>
+
+            </a>
+
+            <a href="{{ url_for('category_books', category_name='Technology') }}"
+               class="card technology">
+
+                <span class="card-label">COLLECTION</span>
+                <h2>Technology</h2>
+                <p>Discover digital knowledge and innovation.</p>
+
+            </a>
+
+            <a href="{{ url_for('category_books', category_name='Science') }}"
+               class="card science">
+
+                <span class="card-label">COLLECTION</span>
+                <h2>Science</h2>
+                <p>Explore science and discover new ideas.</p>
+
+            </a>
+
+            <a href="{{ url_for('category_books', category_name='Education') }}"
+               class="card education">
+
+                <span class="card-label">COLLECTION</span>
+                <h2>Education</h2>
+                <p>Learn something new every day.</p>
+
+            </a>
+
+            <a href="{{ url_for('category_books', category_name='General Knowledge') }}"
+               class="card general">
+
+                <span class="card-label">COLLECTION</span>
+                <h2>General Knowledge</h2>
+                <p>Expand your knowledge of the world.</p>
+
+            </a>
+
+            <a href="{{ url_for('category_books', category_name='Education') }}"
+               class="card fantasy large-card">
+
+                <span class="card-label">DISCOVER</span>
+                <h2>Explore New Ideas</h2>
+                <p>Let your imagination discover something wonderful.</p>
+                <span class="small-btn">Explore →</span>
+
+            </a>
+
+            <a href="{{ url_for('category_books', category_name='General Knowledge') }}"
+               class="card reading large-card">
+
+                <span class="card-label">RECOMMENDED COLLECTION</span>
+                <h2>Stories and Knowledge</h2>
+                <p>Find a new topic to explore in your library.</p>
+                <span class="small-btn">Browse Books →</span>
+
+            </a>
+
+        </section>
+
+        <!-- RIGHT SIDE: SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <!-- AUTHORS -->
+
+            <div class="side-box">
+
+                <h3>✍️ Browse Authors</h3>
+
+                <p>Discover books from popular authors.</p>
+
+                <div class="author-list">
+
+                    <div class="author">
+                        <div class="author-icon">📖</div>
+                        <small>Robert</small>
+                    </div>
+
+                    <div class="author">
+                        <div class="author-icon">📚</div>
+                        <small>Stephen</small>
+                    </div>
+
+                    <div class="author">
+                        <div class="author-icon">✒️</div>
+                        <small>James</small>
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('student_books') }}" class="side-link">
+                    Explore All Books →
+                </a>
+
+            </div>
+
+            <!-- COLLECTIONS -->
+
+            <div class="side-box">
+
+                <h3>📚 Books Collections</h3>
+
+                <a href="{{ url_for('category_books', category_name='Technology') }}"
+                   class="side-link">💻 Technology</a>
+
+                <a href="{{ url_for('category_books', category_name='Science') }}"
+                   class="side-link">🔬 Science</a>
+
+                <a href="{{ url_for('category_books', category_name='Education') }}"
+                   class="side-link">📖 Education</a>
+
+                <a href="{{ url_for('category_books', category_name='General Knowledge') }}"
+                   class="side-link">🌍 General Knowledge</a>
+
+            </div>
+
+            <!-- YOUR LIBRARY -->
+
+            <div class="side-box">
+
+                <h3>👤 Your Library</h3>
+
+                <p>Sign in to access your personal library activities.</p>
+
+                <a href="{{ url_for('my_borrowed_books') }}" class="side-link">
+                    <span>📥</span> Borrowed Books
+                </a>
+
+                <a href="{{ url_for('borrowing_history') }}" class="side-link">
+                    <span>📜</span> Borrowing History
+                </a>
+
+                <a href="{{ url_for('fine_history') }}" class="side-link">
+                    <span>💰</span> Fine History
+                </a>
+
+                <a href="{{ url_for('login') }}" class="purple-btn">
+                    Open My Library →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- RECENTLY ADDED BOOKS -->
+
+    <section class="recent-books">
+
+        <div class="section-title">
+            <h2>🆕 Recently Added Books</h2>
+            <p>Discover the latest books added to our library.</p>
+        </div>
+
+        <div class="recent-grid">
+
+            {% for book in latest_books %}
+
+            <div class="recent-card">
+
+                <div class="recent-icon">📚</div>
+
+                <h3>{{ book.title }}</h3>
+
+                <p>By {{ book.author }}</p>
+
+                <span class="recent-category">
+                    {{ book.category }}
+                </span>
+
+                <a href="{{ url_for('student_books', q=book.title) }}">
+                    Explore Book →
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p>No books have been added yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features">
+
+        <div class="section-title">
+            <h2>Explore Your Library</h2>
+            <p>Everything you need for a better reading experience.</p>
+        </div>
+
+        <div class="quick-grid">
+
+            <a href="{{ url_for('student_books') }}" class="quick-card">
+                <div class="icon">📚</div>
+                <h3>Browse Books</h3>
+                <p>Explore the books available in your library.</p>
+            </a>
+
+            <a href="{{ url_for('student_books') }}" class="quick-card">
+                <div class="icon">📥</div>
+                <h3>Borrow Books</h3>
+                <p>Borrow books and manage your reading.</p>
+            </a>
+
+            <a href="{{ url_for('borrowing_history') }}" class="quick-card">
+                <div class="icon">📊</div>
+                <h3>Reading History</h3>
+                <p>Keep track of your borrowing activities.</p>
+            </a>
+
+            <a href="{{ url_for('register') }}" class="quick-card">
+                <div class="icon">✨</div>
+                <h3>Join the Library</h3>
+                <p>Create your account and start exploring.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Online Library Management System. All Rights Reserved.
+</footer>
+
+</body>
+</html>

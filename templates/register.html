@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Library | Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 20% 20%, #263d5c, transparent 45%),
+                linear-gradient(135deg, #101c30, #263b58, #101a2b);
+            overflow: hidden;
+            color: white;
+            padding: 25px 0;
+        }
+
+        .container {
+            position: relative;
+            width: 400px;
+            max-width: 90%;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at 30% 25%,
+                #38c5ff,
+                #0755ed 48%,
+                #001a91 85%
+            );
+            box-shadow: 0 10px 35px rgba(0, 70, 255, 0.45);
+            z-index: 2;
+        }
+
+        .orb-one {
+            width: 115px;
+            height: 115px;
+            top: -45px;
+            left: 55px;
+        }
+
+        .orb-two {
+            width: 120px;
+            height: 120px;
+            right: -45px;
+            top: 100px;
+        }
+
+        .orb-three {
+            width: 110px;
+            height: 110px;
+            left: -45px;
+            bottom: 25px;
+        }
+
+        .register-box {
+            position: relative;
+            z-index: 3;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 22px;
+            background: rgba(30, 39, 57, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c6d0df;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #c6d0df;
+            margin: 13px 0 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 9px;
+            background: rgba(15, 55, 125, 0.85);
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #38aaff;
+            box-shadow: 0 0 10px rgba(0,150,255,0.4);
+        }
+
+        input::placeholder {
+            color: #c3d2e9;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #0750d8, #168cff);
+            color: white;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px rgba(0,130,255,0.6);
+            transform: translateY(-2px);
+        }
+
+        .message {
+            background: rgba(190, 45, 65, 0.3);
+            color: #ffd8de;
+            text-align: center;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 12px;
+            color: #c6d0df;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            display: inline-block;
+            margin-top: 8px;
+            color: #b9d7ff;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            color: white;
+        }
+
+        @media (max-width: 450px) {
+            .register-box {
+                padding: 26px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+
+        <div class="register-box">
+
+            <h2>CREATE ACCOUNT</h2>
+            <p class="subtitle">Join our Online Library</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create password (8 characters minimum)"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">REGISTER</button>
+
+            </form>
+
+            <div class="login-link">
+                <p>Already have an account?</p>
+                <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

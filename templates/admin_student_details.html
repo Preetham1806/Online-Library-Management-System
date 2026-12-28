@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details | Online Library</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #f1f5f9;
+            padding: 35px 20px;
+            background:
+                radial-gradient(circle at 15% 15%, #172b50, transparent 35%),
+                radial-gradient(circle at 85% 85%, #25204d, transparent 35%),
+                #080d1a;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .orb.one {
+            background: #087cf5;
+            top: 5%;
+            left: -80px;
+        }
+
+        .orb.two {
+            background: #8b5cf6;
+            bottom: 5%;
+            right: -80px;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            color: #67e8f9;
+            text-decoration: none;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        h1 {
+            color: #67e8f9;
+            font-size: 28px;
+            margin-bottom: 28px;
+            text-shadow: 0 0 15px rgba(34, 211, 238, 0.35);
+        }
+
+        .card, .section {
+            background: rgba(20, 30, 52, 0.78);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.08);
+        }
+
+        h2 {
+            color: #67e8f9;
+            font-size: 21px;
+            margin-bottom: 22px;
+        }
+
+        .card p {
+            margin: 17px 0;
+            color: #dbeafe;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .card strong {
+            color: #93c5fd;
+        }
+
+        .number {
+            display: inline-block;
+            margin-top: 5px;
+            color: #67e8f9;
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(34, 211, 238, 0.25);
+        }
+
+        .active {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .inactive {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 13px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        th {
+            background: rgba(30, 58, 95, 0.65);
+            color: #67e8f9;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .borrowed {
+            color: #facc15;
+            font-weight: bold;
+        }
+
+        .returned {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .fine {
+            color: #facc15;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .empty {
+            color: #94a3b8;
+            padding: 25px 10px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .card, .section {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="container">
+
+    <a class="back"
+       href="{{ url_for('admin_students') }}">
+        ← Back to Manage Students
+    </a>
+
+    <h1>👨‍🎓 Student Details</h1>
+
+    <div class="card">
+
+        <h2>👤 Personal Information</h2>
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ student.id }}
+        </p>
+
+        <p>
+            <strong>Name:</strong>
+            {{ student.name }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ student.email }}
+        </p>
+
+        <p>
+            <strong>Account Status:</strong>
+
+            {% if student.is_active %}
+                <span class="active">● Active</span>
+            {% else %}
+                <span class="inactive">● Inactive</span>
+            {% endif %}
+        </p>
+
+        <p><strong>Total Borrow Records:</strong></p>
+
+        <div class="number">{{ total_borrowed }}</div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>📚 Borrowing History</h2>
+
+        {% if records %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Borrow Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>{{ record.book.title }}</td>
+
+                        <td>
+                            {{ record.borrow_date.strftime('%d-%m-%Y') }}
+                        </td>
+
+                        <td>
+                            {{ record.due_date.strftime('%d-%m-%Y') }}
+                        </td>
+
+                        <td>
+                            {% if record.return_date %}
+                                {{ record.return_date.strftime('%d-%m-%Y') }}
+                            {% else %}
+                                Not Returned
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if record.return_date %}
+                                <span class="returned">● Returned</span>
+                            {% else %}
+                                <span class="borrowed">● Borrowed</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="fine">
+                            ₹{{ record.fine or 0 }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            This student has no borrowing history yet.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

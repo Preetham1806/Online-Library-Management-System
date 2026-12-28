@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Borrowing History | Online Library</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            color: #f1f5f9;
+
+            background:
+                radial-gradient(circle at 15% 15%, #142b50, transparent 35%),
+                radial-gradient(circle at 85% 85%, #211342, transparent 35%),
+                #070c18;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px;
+
+            background: rgba(15, 26, 46, 0.92);
+            border: 1px solid #214765;
+            border-radius: 18px;
+
+            box-shadow:
+                0 0 25px #00d9ff18,
+                0 15px 40px #0005;
+
+            backdrop-filter: blur(15px);
+        }
+
+        /* HEADER */
+
+        h1 {
+            color: #8ceaff;
+            font-size: 28px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 15px #00d9ff44;
+        }
+
+        .subtitle {
+            color: #91a9c1;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 17px 14px;
+            text-align: left;
+
+            background: #142b46;
+            color: #8ceaff;
+
+            font-size: 14px;
+            border-bottom: 1px solid #276080;
+        }
+
+        td {
+            padding: 17px 14px;
+            color: #d1dfed;
+            font-size: 14px;
+            border-bottom: 1px solid #243a52;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #142a43;
+        }
+
+        /* STATUS */
+
+        .borrowed {
+            display: inline-block;
+            color: #ffd166;
+            background: #443516;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .returned {
+            display: inline-block;
+            color: #4adea1;
+            background: #12382b;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* FINE */
+
+        .fine {
+            color: #ffd166;
+            font-weight: bold;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #9bb0c5;
+
+            background: #101d32;
+            border: 1px dashed #31516e;
+            border-radius: 10px;
+        }
+
+        /* BACK BUTTON */
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+
+            color: #00d9ff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: #b18aff;
+            text-shadow: 0 0 10px #963cff;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 14px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <h1>📚 Book Borrowing History</h1>
+
+        <p class="subtitle">
+            View all your borrowed and returned books.
+        </p>
+
+        <!-- BORROWING HISTORY -->
+
+        {% if records %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                            <tr>
+
+                                <td>
+                                    {{ record.book.title }}
+                                </td>
+
+                                <td>
+                                    {{ record.borrow_date.strftime('%d-%m-%Y') }}
+                                </td>
+
+                                <td>
+                                    {{ record.due_date.strftime('%d-%m-%Y') }}
+                                </td>
+
+                                <td>
+                                    {% if record.return_date %}
+
+                                        {{ record.return_date.strftime('%d-%m-%Y') }}
+
+                                    {% else %}
+
+                                        Not Returned
+
+                                    {% endif %}
+                                </td>
+
+                                <td>
+
+                                    {% if record.return_date %}
+
+                                        <span class="returned">
+                                            ✓ Returned
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="borrowed">
+                                            ● Borrowed
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="fine">
+                                    ₹{{ record.fine or 0 }}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+                📚 You have no borrowing history yet.
+            </div>
+
+        {% endif %}
+
+        <!-- BACK TO DASHBOARD -->
+
+        <a class="back" href="{{ url_for('student_dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

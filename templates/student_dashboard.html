@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | Online Library</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 80% 10%, #142b50, transparent 35%),
+                radial-gradient(circle at 10% 90%, #211342, transparent 35%),
+                #070c18;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 18px;
+            background: rgba(12, 20, 38, 0.94);
+            border-right: 1px solid #183c59;
+            box-shadow: 5px 0 25px #0005;
+            overflow-y: auto;
+        }
+
+        .logo {
+            color: #00d9ff;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+            text-shadow: 0 0 15px #00d9ff88;
+        }
+
+        .menu a {
+            display: block;
+            color: #a9bad0;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: linear-gradient(100deg, #123c60, #202c58);
+            color: #00e5ff;
+            box-shadow: 0 0 15px #00d9ff22;
+            border-left: 3px solid #00d9ff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #e6f7ff;
+            text-shadow: 0 0 12px #00d9ff33;
+        }
+
+        .logout {
+            background: linear-gradient(100deg, #dc3545, #a91d45);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px #ff405566;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                120deg,
+                rgba(0, 185, 255, 0.18),
+                rgba(102, 55, 255, 0.20)
+            );
+            border: 1px solid #17658a;
+            padding: 32px;
+            border-radius: 17px;
+            margin-bottom: 28px;
+            box-shadow: 0 0 25px #00cfff18;
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            right: -55px;
+            top: -70px;
+            border-radius: 50%;
+            background: #00d9ff;
+            filter: blur(85px);
+            opacity: 0.2;
+        }
+
+        .welcome h2 {
+            color: #8ceaff;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .welcome p {
+            color: #c4d8ec;
+            line-height: 1.7;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(16, 28, 49, 0.88);
+            border: 1px solid #214765;
+            border-radius: 15px;
+            padding: 26px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d9ff;
+            box-shadow: 0 0 22px #00d9ff25;
+        }
+
+        .stat-card h3 {
+            color: #a9c6dc;
+            font-size: 15px;
+            margin-bottom: 17px;
+        }
+
+        .stat-card p {
+            color: #00dcff;
+            font-size: 35px;
+            font-weight: bold;
+            text-shadow: 0 0 15px #00d9ff55;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            background: rgba(15, 26, 46, 0.92);
+            padding: 26px;
+            border: 1px solid #21415e;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px #0003;
+        }
+
+        .section h2 {
+            margin-bottom: 22px;
+            color: #8ceaff;
+            font-size: 21px;
+        }
+
+        /* DUE REMINDERS */
+
+        .reminder-card {
+            padding: 18px;
+            margin-bottom: 13px;
+            background: linear-gradient(110deg, #142b46, #17213e);
+            border: 1px solid #294a68;
+            border-radius: 11px;
+            transition: 0.3s;
+        }
+
+        .reminder-card:hover {
+            border-color: #00cfff;
+            transform: translateX(3px);
+        }
+
+        .reminder-card h3 {
+            color: #e4f6ff;
+            margin-bottom: 9px;
+        }
+
+        .reminder-card p {
+            color: #a9c0d6;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .overdue {
+            color: #ff7b91 !important;
+        }
+
+        .due-soon {
+            color: #ffd166 !important;
+        }
+
+        .on-time {
+            color: #4adea1 !important;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 17px;
+            text-align: left;
+            border-bottom: 1px solid #243a52;
+        }
+
+        th {
+            color: #8ceaff;
+            background: #142640;
+            font-size: 14px;
+        }
+
+        td {
+            color: #d1dfed;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #14263e;
+        }
+
+        .status {
+            color: #4adea1;
+            background: #12382b;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #91a5bb;
+            padding: 15px 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu a {
+                padding: 10px;
+                margin-bottom: 5px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 24px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">📚 Library</div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('student_dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('change_password') }}">
+                🔐 Change Password
+            </a>
+
+            <a href="{{ url_for('student_profile') }}">
+                👤 My Profile
+            </a>
+
+            <a href="{{ url_for('student_books') }}">
+                📚 Browse Books
+            </a>
+
+            <a href="{{ url_for('my_borrowed_books') }}">
+                📖 My Borrowed Books
+            </a>
+
+            <a href="{{ url_for('borrowing_history') }}">
+                📜 Borrowing History
+            </a>
+
+            <a href="{{ url_for('fine_history') }}">
+                💰 Fine History
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>Student Dashboard</h1>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button class="logout" type="submit">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Welcome, {{ student.name }}! 👋</h2>
+
+            <p>
+                Manage your borrowed books and keep track of
+                your library activities in one place.
+            </p>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>📚 Total Books</h3>
+                <p>{{ total_books }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>✅ Available Books</h3>
+                <p>{{ available_books }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>📖 Borrowed Books</h3>
+                <p>{{ borrowed_books_count }}</p>
+            </div>
+
+        </section>
+
+        <!-- BOOK DUE REMINDERS -->
+
+        <section class="section" style="margin-bottom: 28px;">
+
+            <h2>🔔 Book Due Reminders</h2>
+
+            {% if borrowed_books %}
+
+                {% for record in borrowed_books %}
+
+                    {% set days_left = (record.due_date.date() - today).days %}
+
+                    <div class="reminder-card">
+
+                        <h3>{{ record.book.title }}</h3>
+
+                        <p>
+                            Due Date:
+                            {{ record.due_date.strftime('%d-%m-%Y') }}
+                        </p>
+
+                        {% if days_left < 0 %}
+
+                            <p class="overdue">
+                                ⚠️ Overdue by {{ -days_left }} day(s)
+                            </p>
+
+                        {% elif days_left <= 3 %}
+
+                            <p class="due-soon">
+                                🔔 Due Soon — {{ days_left }} day(s) remaining
+                            </p>
+
+                        {% else %}
+
+                            <p class="on-time">
+                                ✅ On Time — {{ days_left }} day(s) remaining
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">
+                    No active book reminders.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- BORROWED BOOKS -->
+
+        <section class="section" id="borrowed-books">
+
+            <h2>📖 My Borrowed Books</h2>
+
+            {% if borrowed_books %}
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Book Name</th>
+                                <th>Borrow Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for record in borrowed_books %}
+
+                                <tr>
+                                    <td>{{ record.book.title }}</td>
+
+                                    <td>
+                                        {{ record.borrow_date.strftime('%d-%m-%Y') }}
+                                    </td>
+
+                                    <td>
+                                        {{ record.due_date.strftime('%d-%m-%Y') }}
+                                    </td>
+
+                                    <td>
+                                        <span class="status">Borrowed</span>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    You have not borrowed any books yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
